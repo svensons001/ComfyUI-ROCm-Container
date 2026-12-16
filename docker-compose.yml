@@ -1,0 +1,25 @@
+services:
+  comfyui:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        COMFYUI_REF: ${COMFYUI_REF:-master}
+    image: clowy-comfyui:rocm7.0.2
+    container_name: comfyui
+    restart: unless-stopped
+    ports:
+      - "${COMFYUI_BIND_ADDRESS:-127.0.0.1}:${COMFYUI_PORT:-8188}:8188"
+    environment:
+      ROCR_VISIBLE_DEVICES: "${ROCR_VISIBLE_DEVICES:-0}"
+    devices:
+      - /dev/kfd:/dev/kfd
+      - /dev/dri:/dev/dri
+    group_add:
+      - "${VIDEO_GID:-44}"
+      - "${RENDER_GID:-993}"
+    security_opt:
+      - seccomp=unconfined
+    volumes:
+      - ./data:/workspace
+      - ${COMFYUI_MODELS_PATH:-./models}:/opt/ComfyUI/models
