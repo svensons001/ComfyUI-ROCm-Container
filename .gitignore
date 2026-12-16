@@ -1,0 +1,33 @@
+# Local configuration and runtime data
+.env
+.env.*
+!.env.example
+data/
+models/
+input/
+output/
+user/
+custom_nodes/
+
+# Python/build artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+build/
+dist/
+
+# Logs and local databases
+*.log
+*.db
+*.sqlite
+*.sqlite3
+
+# Model weights and caches
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.gguf
+*.bin
