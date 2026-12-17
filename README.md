@@ -53,14 +53,14 @@ The container receives access to the host's ROCm device nodes and runs with `sec
 
 ## Repository contents
 
-- `Dockerfile` — builds ComfyUI on the ROCm/PyTorch base image.
-- `docker-compose.yml` — GPU devices, host port, model storage, and persistent runtime data.
-- `.env.example` — portable configuration defaults.
-- `.gitignore` — excludes local data, credentials, models, and generated/runtime artifacts.
-- `.dockerignore` — excludes models and runtime files from the build context.
+- `Dockerfile` â builds ComfyUI on the ROCm/PyTorch base image.
+- `docker-compose.yml` â GPU devices, host port, model storage, and persistent runtime data.
+- `.env.example` â portable configuration defaults.
+- `.gitignore` â excludes local data, credentials, models, and generated/runtime artifacts.
+- `.dockerignore` â excludes models and runtime files from the build context.
 
 The `data/` mount stores ComfyUI input, output, and user data. The separate models mount keeps large checkpoints outside the repository. Back up these host directories independently.
 
 ## Third-party components
 
-This repository's license applies only to original files in this repository that the copyright holder is entitled to license. ComfyUI, ROCm, PyTorch, Docker, the base image, and downloaded models are separate third-party works governed by their own licenses and terms. Check each model's license before use or redistribution.
+The PolyForm Noncommercial License 1.0.0 in this repository applies only to original files that Sven Hotzkow is entitled to license. ComfyUI, ROCm, PyTorch, Docker, the base image, and downloaded models are separate third-party works governed by their own licenses and terms. Check each model's license before use or redistribution.
